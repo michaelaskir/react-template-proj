@@ -8,7 +8,7 @@ import { About } from './pages/About.jsx'
 
 export function App() {
 
-    const [page, setPage] = useState('home')
+    const [page, setPage] = useState('book')
 
 
     return (

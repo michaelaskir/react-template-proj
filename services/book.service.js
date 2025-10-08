@@ -2,7 +2,7 @@ import { utilService } from './util.service.js'
 import { storageService } from './async-storage.service.js'
 
 const book_KEY = 'bookDB'
-// localStorage.removeItem('bookDB'
+// localStorage.removeItem('bookDB')
 
 var gFilterBy = { txt: '', minSpeed: 0 }
 
@@ -78,7 +78,7 @@ function _createBooks() {
 
     if (books && books.length) return
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 20; i++) {
         const book = {
             id: utilService.makeId(),
             title: utilService.makeLorem(2),
@@ -90,7 +90,7 @@ function _createBooks() {
             description: utilService.makeLorem(20),
             pageCount: utilService.getRandomIntInclusive(20, 600),
             categories: [ctgs[utilService.getRandomIntInclusive(0, ctgs.length - 1)]],
-            thumbnail: `/assets/booksImages/${i + 1}.jpg`,
+            thumbnail: `/assets/img/${i + 1}.jpg`,
             language: "en",
             listPrice: {
                 amount: utilService.getRandomIntInclusive(80, 500),

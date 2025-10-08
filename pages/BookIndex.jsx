@@ -1,4 +1,5 @@
 import { BookService } from "../services/book.service.js"
+import { BookList } from "../cmps/BookList.jsx"
 
 const { useState, useEffect } = React
 
@@ -12,17 +13,13 @@ export function BookIndex() {
             .catch(err => console.log('err:', err))
     }, [])
 
-    if (!books) return <div>Loading...</div>
     console.log(books)
+    if (!books) return <div>Loading...</div>
     return (
         <section className="book-index">
             <h1>book Index</h1>
             <div>
-                {books.map(book => (
-                    <div key={book.id}> 
-                    {book.title} - {book.listPrice.amount}€ 
-                    </div>
-                ))}
+            <BookList books={books}/> 
             </div>
         </section>
     )
