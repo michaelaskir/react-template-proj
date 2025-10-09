@@ -1,41 +1,60 @@
 import { BookService } from "../services/book.service.js"
 import { BookList } from "../cmps/BookList.jsx"
 import { BookDetails } from "../cmps/BookDetails.jsx"
+import { BookFilter } from "../cmps/BookFilter.jsx"
 
-const { useState, useEffect } = React
+const { useState, useEffect , Fragment } = React
 
 export function BookIndex() {
 
     const [books, setBooks] = useState(null)
     const [selectedBookId, setSelectedBookId] = useState(null)
+    const [filterBy, setFilterBy] = useState(BookService.getDefaultFilter())
 
     useEffect(() => {
-        BookService.query()
-            .then(setBooks)
-            .catch(err => console.log('err:', err))
-    }, [])
+        loadBooks()
+    }, [filterBy])
 
-    function onSelectBookId(BookId) {
-        setSelectedBookId(BookId)
+    function loadBooks() {
+        BookService.query(filterBy)
+            .then(setBooks)
+            .catch(err => console.log('Error loading books:', err))
     }
 
-    console.log(books)
+    function onSetFilterBy(newFilter) {
+         setFilterBy(prevFilter => ({ ...prevFilter, ...newFilter}))
+    }
+
+    function onSelectBookId(bookId) {
+        setSelectedBookId(bookId)
+    }
+
     if (!books) return <div>Loading...</div>
+
     return (
         <section className="book-index">
-            <h1>book Index</h1>
+            <h1>Book Index</h1>
+
             {selectedBookId
-                ? <BookDetails
+                ?
+                <BookDetails
                     onBack={() => setSelectedBookId(null)}
                     bookId={selectedBookId}
                 />
-                : <div>
+
+                :
+                <Fragment>
+                    <BookFilter
+                        defaultFilter={filterBy}
+                        onSetFilterBy={onSetFilterBy}
+                    />
                     <BookList
                         books={books}
-                        onSelectBookId={onSelectBookId} />
-                </div>
-            }
+                        onSelectBookId={onSelectBookId}
+                    />
 
+                </Fragment>
+            }
         </section>
     )
 }

@@ -4,7 +4,6 @@ import { storageService } from './async-storage.service.js'
 const book_KEY = 'bookDB'
 // localStorage.removeItem('bookDB')
 
-var gFilterBy = { txt: '', minSpeed: 0 }
 
 _createBooks()
 
@@ -15,23 +14,25 @@ export const BookService = {
     save,
     getEmptybook,
     getNextbookId,
-    getFilterBy,
-    setFilterBy
+    getDefaultFilter,
 }
 
-function query() {
-    return storageService.query(book_KEY)
-        .then(books => {
-            if (gFilterBy.txt) {
-                const regex = new RegExp(gFilterBy.txt, 'i')
-                books = books.filter(book => regex.test(book.vendor))
-            }
-            if (gFilterBy.minSpeed) {
-                books = books.filter(book => book.maxSpeed >= gFilterBy.minSpeed)
-            }
-            return books
-        })
+function query(filterBy = {}) {
+  return storageService.query(book_KEY)
+    .then(books => {
+      if (filterBy.txt) {
+        const regex = new RegExp(filterBy.txt, 'i')
+        books = books.filter(book => regex.test(book.title))
+      }
+
+      if (filterBy.minPrice) {
+        books = books.filter(book => book.listPrice.amount >= filterBy.minPrice)
+      }
+
+      return books
+    })
 }
+
 
 function get(bookId) {
     return storageService.get(book_KEY, bookId)
@@ -53,15 +54,10 @@ function getEmptybook(vendor = '', maxSpeed = 0) {
     return { id: '', vendor, maxSpeed }
 }
 
-function getFilterBy() {
-    return { ...gFilterBy }
+function getDefaultFilter() {
+    return { txt: '', minPrice: 0 }
 }
 
-function setFilterBy(filterBy = {}) {
-    if (filterBy.txt !== undefined) gFilterBy.txt = filterBy.txt
-    if (filterBy.minSpeed !== undefined) gFilterBy.minSpeed = filterBy.minSpeed
-    return gFilterBy
-}
 
 function getNextbookId(bookId) {
     return storageService.query(book_KEY)
