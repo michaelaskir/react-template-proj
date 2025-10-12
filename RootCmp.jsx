@@ -1,3 +1,5 @@
+const { Route, Routes } = ReactRouterDOM
+const Router = ReactRouterDOM.HashRouter
 
 const { useState } = React
 
@@ -6,28 +8,25 @@ import { UserPreview } from './pages/UserPreview.jsx'
 import { BookIndex } from './pages/BookIndex.jsx'
 import { About } from './pages/About.jsx'
 
-export function App() {
+import { AppHeader } from './cmps/AppHeader.jsx'
+import { BookDetails } from "./cmps/BookDetails.jsx"
 
-    const [page, setPage] = useState('book')
+export function App() {
 
 
     return (
-        <section className="app">
-            <header className="app-header">
-                <h1>My App</h1>
-                <nav className = "app-nav">
-                    <a onClick={() => setPage('home')}>Home</a>
-                    <a onClick={() => setPage('book')}>Books</a>
-                    <a onClick={() => setPage('user')}>User Preview</a>
-                    <a onClick={() => setPage('about')}>About</a>
-                </nav>
-            </header>
+         <Router>
+            <AppHeader />
             <main>
-                {page === 'home' && <Home />}
-                {page === 'user' && <UserPreview />}
-                {page === 'about' && <About />}
-                {page === 'book' && <BookIndex />}
+                <Routes>
+                    <Route path='/' element={<Home />} />
+                    <Route path='/about' element={<About />} />
+                    <Route path='/UserPreview' element={<UserPreview />} />
+
+                    <Route path='/book' element={<BookIndex />} />
+                    <Route path='/book/:bookId' element={<BookDetails />} />
+                </Routes>
             </main>
-        </section>
+        </Router>
     )
 }

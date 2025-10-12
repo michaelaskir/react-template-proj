@@ -1,3 +1,5 @@
+const { useParams, useNavigate,Link } = ReactRouterDOM
+
 import { BookService } from "../services/book.service.js"
 
 const { useState, useEffect } = React
@@ -5,14 +7,23 @@ const { useState, useEffect } = React
 export function BookDetails({ bookId, onBack }) {
     const [book, setBook] = useState(null)
 
+    const params = useParams()
+     const navigate = useNavigate()
+
+
     useEffect(() => {
         loadBook()
     }, [])
 
+
     function loadBook() {
-        BookService.get(bookId)
+        BookService.get(params.bookId)
             .then(setBook)
             .catch(err => console.log('Error loading book:', err))
+    }
+
+      function onBack() {
+        navigate('/book')
     }
 
     if (!book) return <div>Loading book details...</div>
@@ -21,7 +32,7 @@ export function BookDetails({ bookId, onBack }) {
 
     return (
         <section className="book-details container">
-            <button className="back-btn" onClick={onBack}>⬅ Back</button>
+          <button className="back-btn" onClick={onBack}>Back</button>
             <div className="book-details-content">
                 <img className="book-details-img" src={thumbnail} alt={title} />
                 <div className="book-details-info">
